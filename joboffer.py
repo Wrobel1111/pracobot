@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 import datetime as dt
 
-@dataclass
+@dataclass(frozen=True)
 class JobOffer:
 	source: str #TODO: zmienić na klasy
 	offer_id: str

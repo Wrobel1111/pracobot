@@ -12,8 +12,9 @@ class PoznanMJODataSource:
 	def __init__(self):
 		self.url = "https://bip.poznan.pl/api-json/bip/oferty-pracy/miejskie-jednostki-organizacyjne/"
 		load_dotenv()
+		assert self.fetch_offers is not None
 	
-	def fetch_offers(self):
+	def fetch_offers(self) -> set:
 		request = urllib.request.Request(
 			self.url,
 			headers={"User-Agent": f'{os.getenv("app_name")}/{os.getenv("version")} ({os.getenv("system_info")} ; +{os.getenv("contact")})'}
@@ -44,9 +45,9 @@ class PoznanMJODataSource:
 					if deadline_date is not None and deadline_date < dt.date.today():
 						continue
 
-					# Sprawdź tytuł — tylko oferty związane z IT
+					# Sprawdź tytuł
 					title = raw_offer.get("stanowisko", "") or ""
-					keywords_re = re.compile(r"\b(it|system|administrator|developer|helpdesk|wsparcie)\b", re.IGNORECASE)
+					keywords_re = re.compile(r"\b(it|system|administrator|developer|helpdesk|wsparcie|telekom|informatyk)\b", re.IGNORECASE)
 					if not keywords_re.search(title):
 						continue
 

@@ -7,21 +7,25 @@ from dotenv import load_dotenv, dotenv_values
 import json
 import urllib.request
 
-from datasources import PoznanMJO, PoznanUW
+from datasources import PoznanMJO, PoznanUM, PoznanUW
 
 
 def main():
+	#Zbiór wszystkich źródeł danych
 	BIP_tuple = (
 		PoznanMJO.PoznanMJODataSource(),
+		PoznanUM.PoznanUMDataSource(),
 		PoznanUW.PoznanUWDataSource()
 		)
 	
+	#Zestaw wszystkich znalezionych ofert
 	offers_set = set()
-	offers_set.add(BIP_tuple[0].fetch_offers())
+	for source in BIP_tuple:
+		offers_set.update(source.fetch_offers())
 
-	
+	for offer in offers_set:
+		print(offer.url)
 	
 
 if __name__ == "__main__":
 	main()
-
