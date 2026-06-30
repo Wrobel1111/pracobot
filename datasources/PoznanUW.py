@@ -55,7 +55,7 @@ class PoznanUWDataSource:
 					organization = "N/D",
 					published_at = pubDate,
 					deadline_at = dt.date.today(),
-					url = "https://www.poznan.uw.gov.pl/" + (item.findtext("guid") or ""),
+					url = "https://www.poznan.uw.gov.pl" + (item.findtext("guid") or ""),
 				)
 			)
 		return result
